@@ -12,7 +12,7 @@
 ---
 ## Relato da atividade
 
-Nome do aluno e seu link do linkedin e github
+[Sarah Medeiros dos Santos](https://github.com/sarahmds)
 
 ### Frontend mobile no navegador
 
