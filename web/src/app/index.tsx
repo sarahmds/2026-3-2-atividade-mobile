@@ -9,7 +9,10 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { Colors } from '@/constants/theme';
+
 const GITHUB_URL = 'https://github.com/sarahmds';
+const palette = Colors.light;
 
 export default function HomeScreen() {
   const { width } = useWindowDimensions();
@@ -104,7 +107,7 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   screen: {
     flex: 1,
-    backgroundColor: '#F4F6F1',
+    backgroundColor: palette.background,
   },
   safeArea: {
     flex: 1,
@@ -123,7 +126,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     borderBottomWidth: 1,
-    borderBottomColor: '#D9DED7',
+    borderBottomColor: palette.backgroundElement,
     paddingBottom: 14,
   },
   brand: {
@@ -134,27 +137,27 @@ const styles = StyleSheet.create({
   brandMark: {
     width: 34,
     height: 34,
-    backgroundColor: '#D4F064',
+    backgroundColor: palette.accent,
     alignItems: 'center',
     justifyContent: 'center',
   },
   brandMarkText: {
-    color: '#193D37',
+    color: palette.background,
     fontSize: 13,
     fontWeight: '900',
   },
   brandName: {
-    color: '#193D37',
+    color: palette.text,
     fontSize: 12,
     fontWeight: '800',
   },
   brandDetail: {
-    color: '#69746C',
+    color: palette.textSecondary,
     fontSize: 10,
     marginTop: 2,
   },
   location: {
-    color: '#69746C',
+    color: palette.textSecondary,
     fontSize: 10,
     fontWeight: '700',
   },
@@ -173,7 +176,7 @@ const styles = StyleSheet.create({
   identityPanel: {
     minHeight: 255,
     flex: 1,
-    backgroundColor: '#193D37',
+    backgroundColor: palette.brandNavy,
     padding: 20,
     justifyContent: 'space-between',
     overflow: 'hidden',
@@ -184,12 +187,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   panelLabel: {
-    color: '#D7E2D9',
+    color: palette.background,
     fontSize: 9,
     fontWeight: '700',
   },
   panelNumber: {
-    color: '#D4F064',
+    color: palette.brandYellow,
     fontSize: 10,
     fontWeight: '800',
   },
@@ -198,7 +201,7 @@ const styles = StyleSheet.create({
     position: 'relative',
   },
   initials: {
-    color: '#D4F064',
+    color: palette.brandYellow,
     fontFamily: 'Georgia',
     fontSize: 108,
     lineHeight: 116,
@@ -206,7 +209,7 @@ const styles = StyleSheet.create({
   initialsAccent: {
     width: 17,
     height: 17,
-    backgroundColor: '#F18468',
+    backgroundColor: palette.accent,
     position: 'absolute',
     right: 4,
     top: 12,
@@ -217,12 +220,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   panelCaption: {
-    color: '#D7E2D9',
+    color: palette.background,
     fontSize: 9,
     fontWeight: '700',
   },
   panelArrow: {
-    color: '#D4F064',
+    color: palette.brandYellow,
     fontSize: 20,
   },
   introduction: {
@@ -231,25 +234,25 @@ const styles = StyleSheet.create({
     alignItems: 'flex-start',
   },
   eyebrow: {
-    color: '#527168',
+    color: palette.accent,
     fontSize: 11,
     fontWeight: '800',
     marginBottom: 10,
   },
   name: {
-    color: '#193D37',
+    color: palette.text,
     fontFamily: 'Georgia',
     fontSize: 48,
     lineHeight: 51,
   },
   surname: {
-    color: '#193D37',
+    color: palette.text,
     fontFamily: 'Georgia',
     fontSize: 25,
     lineHeight: 30,
   },
   summary: {
-    color: '#59645E',
+    color: palette.textSecondary,
     fontSize: 15,
     lineHeight: 23,
     marginTop: 18,
@@ -261,7 +264,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: 24,
-    backgroundColor: '#D4F064',
+    backgroundColor: palette.brandYellow,
     paddingHorizontal: 16,
     marginTop: 22,
   },
@@ -269,17 +272,17 @@ const styles = StyleSheet.create({
     opacity: 0.75,
   },
   githubButtonText: {
-    color: '#193D37',
+    color: palette.text,
     fontSize: 11,
     fontWeight: '900',
   },
   githubArrow: {
-    color: '#193D37',
+    color: palette.text,
     fontSize: 18,
   },
   rule: {
     height: 1,
-    backgroundColor: '#D9DED7',
+    backgroundColor: palette.backgroundElement,
   },
   about: {
     paddingTop: 26,
@@ -298,12 +301,12 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   sectionNumber: {
-    color: '#E57860',
+    color: palette.accent,
     fontSize: 11,
     fontWeight: '900',
   },
   sectionTitle: {
-    color: '#193D37',
+    color: palette.text,
     fontFamily: 'Georgia',
     fontSize: 22,
   },
@@ -311,7 +314,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   aboutText: {
-    color: '#59645E',
+    color: palette.textSecondary,
     fontSize: 14,
     lineHeight: 22,
     maxWidth: 650,
@@ -327,26 +330,26 @@ const styles = StyleSheet.create({
     gap: 5,
   },
   factLabel: {
-    color: '#69746C',
+    color: palette.textSecondary,
     fontSize: 9,
     fontWeight: '800',
   },
   factValue: {
-    color: '#193D37',
+    color: palette.text,
     fontSize: 14,
     fontWeight: '700',
   },
   footer: {
     minHeight: 42,
     borderTopWidth: 1,
-    borderTopColor: '#D9DED7',
+    borderTopColor: palette.backgroundElement,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
     gap: 12,
   },
   footerText: {
-    color: '#69746C',
+    color: palette.textSecondary,
     fontSize: 9,
     fontWeight: '700',
   },
