@@ -1,5 +1,6 @@
 import {
   Linking,
+  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -9,10 +10,11 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { Colors } from '@/constants/theme';
+import { Colors, Fonts } from '@/constants/theme';
 
 const GITHUB_URL = 'https://github.com/sarahmds';
 const palette = Colors.light;
+const fontFamily = Platform.select({ web: Fonts.sans });
 
 export default function HomeScreen() {
   const { width } = useWindowDimensions();
@@ -114,7 +116,7 @@ const styles = StyleSheet.create({
   },
   scrollContent: {
     width: '100%',
-    maxWidth: 1040,
+    maxWidth: 960,
     alignSelf: 'center',
     paddingHorizontal: 24,
     paddingTop: 12,
@@ -140,46 +142,54 @@ const styles = StyleSheet.create({
     backgroundColor: palette.accent,
     alignItems: 'center',
     justifyContent: 'center',
+    borderRadius: 10,
   },
   brandMarkText: {
     color: palette.background,
+    fontFamily,
     fontSize: 13,
     fontWeight: '900',
   },
   brandName: {
     color: palette.text,
+    fontFamily,
     fontSize: 12,
     fontWeight: '800',
+    letterSpacing: 0.8,
   },
   brandDetail: {
     color: palette.textSecondary,
+    fontFamily,
     fontSize: 10,
     marginTop: 2,
   },
   location: {
     color: palette.textSecondary,
+    fontFamily,
     fontSize: 10,
     fontWeight: '700',
+    letterSpacing: 0.8,
   },
   hero: {
-    paddingTop: 34,
-    paddingBottom: 38,
-    gap: 32,
+    paddingTop: 28,
+    paddingBottom: 32,
+    gap: 26,
   },
   heroWide: {
     flexDirection: 'row',
     alignItems: 'stretch',
-    gap: 48,
-    paddingTop: 52,
-    paddingBottom: 50,
+    gap: 40,
+    paddingTop: 42,
+    paddingBottom: 40,
   },
   identityPanel: {
-    minHeight: 255,
+    minHeight: 235,
     flex: 1,
-    backgroundColor: palette.brandNavy,
-    padding: 20,
+    backgroundColor: palette.backgroundSelected,
+    padding: 22,
     justifyContent: 'space-between',
     overflow: 'hidden',
+    borderRadius: 20,
   },
   panelTopLine: {
     flexDirection: 'row',
@@ -187,32 +197,39 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   panelLabel: {
-    color: palette.background,
+    color: palette.textSecondary,
+    fontFamily,
     fontSize: 9,
     fontWeight: '700',
+    letterSpacing: 1,
   },
   panelNumber: {
-    color: palette.brandYellow,
+    color: palette.accent,
+    fontFamily,
     fontSize: 10,
     fontWeight: '800',
+    letterSpacing: 0.6,
   },
   initialsWrap: {
     alignSelf: 'center',
     position: 'relative',
   },
   initials: {
-    color: palette.brandYellow,
-    fontFamily: 'Georgia',
-    fontSize: 108,
-    lineHeight: 116,
+    color: palette.brandNavy,
+    fontFamily,
+    fontSize: 96,
+    fontWeight: '700',
+    letterSpacing: -7,
+    lineHeight: 104,
   },
   initialsAccent: {
-    width: 17,
-    height: 17,
-    backgroundColor: palette.accent,
+    width: 12,
+    height: 12,
+    backgroundColor: palette.brandYellow,
     position: 'absolute',
-    right: 4,
-    top: 12,
+    right: 2,
+    top: 16,
+    borderRadius: 6,
   },
   panelBottomLine: {
     flexDirection: 'row',
@@ -220,12 +237,15 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   panelCaption: {
-    color: palette.background,
+    color: palette.textSecondary,
+    fontFamily,
     fontSize: 9,
     fontWeight: '700',
+    letterSpacing: 0.8,
   },
   panelArrow: {
-    color: palette.brandYellow,
+    color: palette.accent,
+    fontFamily,
     fontSize: 20,
   },
   introduction: {
@@ -235,26 +255,33 @@ const styles = StyleSheet.create({
   },
   eyebrow: {
     color: palette.accent,
-    fontSize: 11,
+    fontFamily,
+    fontSize: 10,
     fontWeight: '800',
+    letterSpacing: 1.8,
     marginBottom: 10,
   },
   name: {
     color: palette.text,
-    fontFamily: 'Georgia',
-    fontSize: 48,
-    lineHeight: 51,
+    fontFamily,
+    fontSize: 50,
+    fontWeight: '700',
+    letterSpacing: -2,
+    lineHeight: 54,
   },
   surname: {
     color: palette.text,
-    fontFamily: 'Georgia',
-    fontSize: 25,
-    lineHeight: 30,
+    fontFamily,
+    fontSize: 24,
+    fontWeight: '500',
+    letterSpacing: -0.5,
+    lineHeight: 32,
   },
   summary: {
     color: palette.textSecondary,
-    fontSize: 15,
-    lineHeight: 23,
+    fontFamily,
+    fontSize: 16,
+    lineHeight: 25,
     marginTop: 18,
     maxWidth: 380,
   },
@@ -264,20 +291,24 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: 24,
-    backgroundColor: palette.brandYellow,
+    backgroundColor: palette.accent,
     paddingHorizontal: 16,
     marginTop: 22,
+    borderRadius: 12,
   },
   githubButtonPressed: {
     opacity: 0.75,
   },
   githubButtonText: {
-    color: palette.text,
+    color: palette.background,
+    fontFamily,
     fontSize: 11,
     fontWeight: '900',
+    letterSpacing: 0.8,
   },
   githubArrow: {
-    color: palette.text,
+    color: palette.background,
+    fontFamily,
     fontSize: 18,
   },
   rule: {
@@ -302,21 +333,26 @@ const styles = StyleSheet.create({
   },
   sectionNumber: {
     color: palette.accent,
+    fontFamily,
     fontSize: 11,
     fontWeight: '900',
+    letterSpacing: 0.5,
   },
   sectionTitle: {
     color: palette.text,
-    fontFamily: 'Georgia',
-    fontSize: 22,
+    fontFamily,
+    fontSize: 23,
+    fontWeight: '600',
+    letterSpacing: -0.5,
   },
   aboutContent: {
     flex: 1,
   },
   aboutText: {
     color: palette.textSecondary,
-    fontSize: 14,
-    lineHeight: 22,
+    fontFamily,
+    fontSize: 15,
+    lineHeight: 24,
     maxWidth: 650,
   },
   facts: {
@@ -331,11 +367,14 @@ const styles = StyleSheet.create({
   },
   factLabel: {
     color: palette.textSecondary,
+    fontFamily,
     fontSize: 9,
     fontWeight: '800',
+    letterSpacing: 1,
   },
   factValue: {
     color: palette.text,
+    fontFamily,
     fontSize: 14,
     fontWeight: '700',
   },
@@ -350,7 +389,9 @@ const styles = StyleSheet.create({
   },
   footerText: {
     color: palette.textSecondary,
+    fontFamily,
     fontSize: 9,
     fontWeight: '700',
+    letterSpacing: 0.7,
   },
 });

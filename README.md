@@ -16,7 +16,7 @@
 
 ### Frontend mobile no navegador
 
-> Publica aqui o print da aplicação react native no navegador
+![Captura do aplicativo no navegador](imgs/desktop.png)
 
 ### Frontend mobile no celular
 
